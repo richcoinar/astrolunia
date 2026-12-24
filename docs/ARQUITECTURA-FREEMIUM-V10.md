@@ -1,6 +1,6 @@
 # ASTROLUNIA v1.0-alpha — arquitectura Freemium
 
-**Objetivo único:** Supabase project `bdhwkvlpnixfamsvjfco`; GitHub `richcoinar` (repositorio sugerido `astrolunia`); subdominio `astrolunia.publicalogratis.store` administrado en Cloudflare.
+**Objetivo único:** Supabase project `bdhwkvlpnixfamsvjfco`; GitHub `richcoinar` (repositorio sugerido `astrolunia`); dominio `astrolunia.com`.
 
 ## Alcance implementado en código
 
@@ -40,7 +40,7 @@ Admin -> RPC astro_admin_metrics (claim app_metadata de JWT)
 5. En `.env.local` o variables de Vercel configurar URL, publishable key, `NEXT_PUBLIC_SITE_ORIGIN`, `NEXT_PUBLIC_ENABLE_REGISTRATION=false`. **Nunca** subir `.env.local` al repositorio.
 6. `npm install`, `npm run check` en máquina con npm accesible; pruebas de integración en entorno de preproducción. Configurar una cuenta admin en `auth.users.raw_app_meta_data` mediante una acción privilegiada del administrador de Supabase; NO sobreescribir otros atributos. Volver a iniciar sesión para actualizar JWT.
 7. Solo después de auditar cuotas, costos y política de datos: `OPENAI_API_KEY` (servidor), `OPENAI_MODEL`, `ASTROLUNIA_AI_ENABLED=true` para una prueba privada. **No** activar público antes de prueba de abuso y presupuestos.
-8. Publicar en Vercel, conectar `astrolunia.publicalogratis.store` vía CNAME de Cloudflare, sin editar DNS raíz/`www` de `publicalogratis.store`.
+8. Publicar en Vercel, conectar `astrolunia.com` según `DEPLOY-SEGURO.md`.
 
 ## Pendientes imprescindibles para producción
 

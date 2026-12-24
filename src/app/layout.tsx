@@ -3,8 +3,8 @@ import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 export const metadata: Metadata = {
   title: {default:"Astrolunia | Tarot, astrología y numerología",template:"%s | Astrolunia"},
-  description:"Descubrí tu universo simbólico con Tarot interactivo y numerología. Próximamente carta astral con cálculos astronómicos.",
-  applicationName:"Astrolunia", metadataBase: new URL("https://astrolunia.publicalogratis.store"),
+  description:"Descubrí tu universo simbólico con Tarot interactivo, numerología, horóscopo diario y carta natal con cálculos astronómicos.",
+  applicationName:"Astrolunia", metadataBase: new URL("https://astrolunia.com"),
   manifest:"/manifest.webmanifest", appleWebApp:{capable:true,title:"Astrolunia",statusBarStyle:"black-translucent"},
   icons:{icon:[{url:"/icons/icon-192.png",sizes:"192x192",type:"image/png"}],apple:"/icons/icon-192.png"},
   robots:{index:false,follow:false}

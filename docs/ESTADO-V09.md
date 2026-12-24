@@ -29,7 +29,7 @@
 2. Ejecutar `supabase/000_preflight_readonly.sql`. Si hay colisión con `public.astro_readings`, detenerse y revisar estructura y políticas.
 3. Ejecutar `supabase/001_readings.sql` en **SQL Editor**. Este SQL no toca datos de otros productos.
 4. Ejecutar `supabase/002_readings_security_audit.sql` y luego `supabase/003_readings_security_assert.sql`; revisar todo resultado.
-5. Desde Authentication, configurar `Site URL` con `https://astrolunia.publicalogratis.store` y redirect URLs autorizadas; probar recuperación desde un despliegue HTTPS.
+5. Desde Authentication, configurar `Site URL` con `https://astrolunia.com` y redirect URLs autorizadas; probar recuperación desde un despliegue HTTPS.
 6. Crear manualmente **dos usuarios de prueba** en Supabase Auth, iniciar sesión como usuario A y B, comprobar que cada uno solo puede consultar, borrar y exportar sus registros y que no puede insertarlos con el `user_id` ajeno. No usar `service_role` porque omite RLS.
 7. Configurar solo las variables `NEXT_PUBLIC_...` en Vercel (clave PUBLISHABLE, jamás secret/service_role). Volver a desplegar.
 8. Mantener `NEXT_PUBLIC_ENABLE_REGISTRATION=false` mientras no exista mecanismo probado de borrado de cuenta y documentos legales definitivos.

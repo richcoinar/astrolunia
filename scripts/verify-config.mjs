@@ -7,7 +7,7 @@ const host='https://bdhwkvlpnixfamsvjfco.supabase.co';
 assert.ok(env.includes(`NEXT_PUBLIC_SUPABASE_URL=${host}`));
 assert.ok(config.includes(host));
 assert.equal(pkg.name,'astrolunia');
-assert.ok(readFileSync('src/app/layout.tsx','utf8').includes('https://astrolunia.publicalogratis.store'));
+assert.ok(readFileSync('src/app/layout.tsx','utf8').includes('https://astrolunia.com'));
 assert.ok(readFileSync('src/app/manifest.ts','utf8').includes('short_name:"Astrolunia"'));
 assert.ok(readFileSync('src/app/page.tsx','utf8').includes('ASTROLUNIA'));
 console.log('Configuración coherente: Astrolunia / richcoinar / Supabase asignado.');
