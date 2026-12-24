@@ -19,8 +19,8 @@ export default function LiveStage({state}:{state:LiveState}){
   </div>
   <div className="live-foot">
    {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático */}
-   <img src="/qr-astrolunia.svg" alt="Código QR de astrolunia.publicalogratis.store"/>
-   <div><strong>Probalo vos</strong><span>astrolunia.publicalogratis.store</span><small>Entretenimiento simbólico. No es una predicción ni reemplaza consejo profesional.</small></div>
+   <img src="/qr-astrolunia.svg" alt="Código QR de astrolunia.com"/>
+   <div><strong>Probalo vos</strong><span>astrolunia.com</span><small>Entretenimiento simbólico. No es una predicción ni reemplaza consejo profesional.</small></div>
   </div>
  </div>;
 }

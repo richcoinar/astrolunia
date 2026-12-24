@@ -2,7 +2,7 @@
 
 ## Cambios locales realizados
 - Marca ASTROLUNIA en interfaz, metadatos, PWA y pantalla sin conexión.
-- Dominio previsto: `https://astrolunia.publicalogratis.store`.
+- Dominio previsto: `https://astrolunia.com`.
 - Repositorio privado propuesto: `https://github.com/richcoinar/astrolunia`.
 - Supabase existente: `https://bdhwkvlpnixfamsvjfco.supabase.co`.
 - Comprobación automatizada de marca y dominio `npm run verify:brand`.
