@@ -8,8 +8,9 @@ const votesText=(n:number)=>`${n} ${n===1?'voto':'votos'}`;
 const titleSize=(text:string)=>text.length>75?'long':text.length>38?'medium':'';
 /** Lo que ve el público. Todas las medidas usan cqw para escalar igual en vista previa y en vivo. */
 export default function LiveStage({state}:{state:LiveState}){
- return <div className="live-stage">
+ return <div className={state.giftSpace?'live-stage gift-space':'live-stage'}>
   <div className="live-brand">☾ ASTROLUNIA</div>
+  <div className="live-thanks-area" role="status">{state.thanks&&<div className={state.thanks.name.length>20?'live-thanks long':'live-thanks'} key={state.thanks.id}><span>Gracias, <b>@{state.thanks.name}</b></span></div>}</div>
   <div className="live-body">
    {state.scene==='espera'&&<Waiting/>}
    {state.scene==='pregunta'&&state.current&&<Question current={state.current}/>}

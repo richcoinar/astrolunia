@@ -31,6 +31,7 @@ El registro sigue deshabilitado por defecto. IA deshabilitada por defecto. Este 
 1. Abrir `/live` y pulsar **Abrir pantalla para transmitir**: se abre `/live/pantalla` en formato 9:16.
 2. En OBS o TikTok LIVE Studio, capturar **solo esa ventana**. No minimizarla ni taparla por completo.
 3. Copiar las preguntas del chat al panel, mostrarlas y revelar las cartas de a una. Las votaciones y la batalla de signos se cuentan a mano.
+4. Si se usa el panel de regalos de TikTok, activar **Dejar espacio a la derecha**. Marcar “Envió regalo” adelanta la pregunta en la cola y **Agradecer** muestra el nombre 8 segundos. Los regalos no se detectan automáticamente.
 
 Panel y pantalla se sincronizan con `localStorage`: deben estar en el mismo navegador y perfil. Una fuente “Navegador” de OBS no comparte esos datos con Chrome o Edge. No hay conexión con TikTok ni envío de datos al servidor. El QR (`public/qr-astrolunia.svg`) apunta a `https://astrolunia.publicalogratis.store`; regenerarlo si cambia el dominio.
 

@@ -50,6 +50,27 @@
 .live-foot span{font-size:3.7cqw}
 .live-foot small{font-size:2.7cqw;color:#d3c9dc;margin-top:.8cqw}
 
+/* Agradecimiento: ocupa el lugar de la marca durante 8 s (thanksMs en LiveControl). */
+.live-thanks-area{top:9.5cqw;height:10cqw;z-index:2}
+.live-thanks{height:100%;display:flex;align-items:center;justify-content:center;padding:0 3cqw;border-radius:3cqw;background:var(--gold);color:#201a27;font-size:4.4cqw;line-height:1.1;overflow-wrap:anywhere;animation:live-thanks 8s both}
+.live-thanks.long{font-size:2.9cqw}
+@keyframes live-thanks{0%,100%{opacity:0}5%,94%{opacity:1}}
+/* Sin este ajuste, la regla global de movimiento reducido lo ocultaría al instante. */
+@media(prefers-reduced-motion:reduce){.live-stage .live-thanks{animation-duration:8s!important}}
+
+/* Espacio para el panel de regalos: el contenido usa los 54cqw de la izquierda. */
+.gift-space .live-body{right:auto;width:54cqw;gap:2cqw}
+.gift-space .live-question>span{font-size:3.4cqw}
+.gift-space h1{font-size:6cqw}.gift-space h1.medium{font-size:4.8cqw}.gift-space h1.long{font-size:3.6cqw}
+.gift-space .live-waiting h1{font-size:9.5cqw}.gift-space .live-waiting strong{font-size:4.4cqw;padding:2.5cqw 3cqw}
+.gift-space .live-cards{--w:16.6cqw}.gift-space .live-cards.count-1{--w:24cqw}
+.gift-space .live-cards.count-5{--w:11.6cqw;flex-wrap:wrap;gap:1cqw 4cqw}
+.gift-space .live-slot small{font-size:2.3cqw}
+.gift-space .live-meaning{font-size:3.4cqw}.gift-space .live-meaning b{font-size:4cqw}
+.gift-space .live-poll{gap:1.4cqw}.gift-space .live-poll>div{font-size:3.3cqw;padding:1.6cqw 2.4cqw}
+.gift-space .live-signs{gap:1.4cqw}.gift-space .live-signs>div{font-size:2.75cqw;padding:1.9cqw 1.2cqw;gap:.8cqw}
+.gift-space .live-total{font-size:3.2cqw}
+
 /* Panel de quien transmite */
 .live-control{width:min(1180px,calc(100% - 32px));margin:auto;padding:28px 0 60px}
 .live-control header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -75,7 +96,7 @@
 .live-panels ol{padding:0;list-style:none;margin:20px 0 0}
 .live-panels li{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding:12px 0;font-size:14px;overflow-wrap:anywhere}
 .live-panels li>div:first-child{min-width:0}
-.live-panels li .live-row{flex-shrink:0}
+.live-panels li .live-row{flex-shrink:0;max-width:100%}
 .live-panels li button,.live-counter button{background:#ffffff0a;border:1px solid var(--line);color:var(--gold);border-radius:7px;min-width:42px;min-height:40px;padding:6px 10px}
 .live-votes{display:grid;gap:8px;margin-bottom:16px}
 .live-votes p{margin:0}
@@ -83,5 +104,11 @@
 .live-counter{display:flex;align-items:center;gap:6px;font-size:14px;min-width:0}
 .live-counter>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .live-counter strong{color:var(--gold);min-width:28px;text-align:right}
+.live-panels .live-check,.live-check{display:flex;gap:9px;align-items:center;font-size:13px;color:#e4d5bd}
+.live-layout aside .live-check{margin-top:14px;justify-content:center}
+.live-panels .live-check input,.live-check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold)}
+.live-gift{margin-left:8px;padding:1px 8px;border-radius:10px;background:var(--gold);color:#201a27;font-size:11px;font-weight:700}
+.live-panels .live-thank-form{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-top:0}
+.live-thank-form+.live-help{margin:12px 0 0}
 @media(max-width:860px){.live-layout{grid-template-columns:1fr}.live-layout aside{position:static}.live-preview{max-width:300px}.live-votes.two{grid-template-columns:1fr}}
-@media(max-width:480px){.live-fields{grid-template-columns:1fr}.live-panels>section{padding:18px}.live-panels li{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.live-panels .live-thank-form{grid-template-columns:1fr}.live-fields{grid-template-columns:1fr}.live-panels>section{padding:18px}.live-panels li{flex-direction:column;align-items:flex-start}}

@@ -24,7 +24,7 @@ test('los 12 signos reciben textos distintos y cada uno cambia al día siguiente
 });
 test('cola: normaliza, ignora vacías y limita longitudes',()=>{
  let s=live.addQuestion(live.initialLive,q('a',{name:'  ',text:' hola   mundo '}));
- assert.deepEqual(s.queue[0],{id:'a',name:'El chat',text:'hola mundo',spread:'three'});
+ assert.deepEqual(s.queue[0],{id:'a',name:'El chat',text:'hola mundo',spread:'three',gift:false});
  assert.equal(live.addQuestion(s,q('b',{text:'   '})),s);
  s=live.addQuestion(s,q('c',{text:'x'.repeat(500)}));
  assert.equal(s.queue[1].text.length,live.liveLimits.question);
@@ -62,4 +62,28 @@ test('el estado guardado se recupera y los datos corruptos no rompen el vivo',()
  for(const raw of [null,'{','null','{"version":1}',JSON.stringify({...s,scene:'votacion'}),JSON.stringify({...s,current:{...s.current,spread:'toString'}})])
   assert.equal(live.parseLive(raw),live.initialLive);
  assert.equal(live.showScene(live.initialLive,'votacion'),live.initialLive);
+});
+test('regalos: pasan adelante respetando el orden de llegada',()=>{
+ let s=live.initialLive;
+ for(const [id,gift] of [['a'],['b',true],['c'],['d',true]])s=live.addQuestion(s,q(id,{gift}));
+ const ids=()=>s.queue.map(x=>x.id).join('');
+ assert.equal(ids(),'bdac');
+ s=live.toggleGift(s,'c');assert.equal(ids(),'bdca');
+ s=live.toggleGift(s,'b');assert.equal(ids(),'dcba');
+ assert.equal(live.toggleGift(s,'zz'),s);
+});
+test('agradecimiento: normaliza @ y no borra uno más nuevo',()=>{
+ assert.equal(live.thankViewer(live.initialLive,'1',' @ '),live.initialLive);
+ let s=live.thankViewer(live.initialLive,'1',' @rosmira');
+ assert.equal(s.thanks.name,'rosmira');
+ s=live.thankViewer(s,'2','nico');
+ assert.equal(live.clearThanks(s,'1').thanks.name,'nico');
+ assert.equal(live.clearThanks(s,'2').thanks,null);
+});
+test('un vivo guardado con la versión anterior no se pierde',()=>{
+ const {giftSpace,thanks,...old}=live.addQuestion(live.initialLive,q('a'));
+ assert.equal(giftSpace,false);assert.equal(thanks,null);
+ const s=live.parseLive(JSON.stringify(old));
+ assert.equal(s.queue.length,1);assert.equal(s.giftSpace,false);
+ assert.equal(live.parseLive(JSON.stringify({...s,thanks:'x'})),live.initialLive);
 });
